@@ -54,6 +54,23 @@ pnpm dev
 # → http://localhost:3333
 ```
 
+若你在新机器上首次安装依赖，`pnpm v10` 可能默认拦截 `better-sqlite3` 的 native build 脚本。
+本仓库已在 `package.json` 配置：
+
+```json
+"pnpm": {
+  "onlyBuiltDependencies": [
+    "better-sqlite3"
+  ]
+}
+```
+
+若你在配置前已安装过依赖，可执行一次：
+
+```bash
+pnpm rebuild better-sqlite3
+```
+
 **端口 3333 硬编码**，避开常见冲突的 :3000。**无需任何 API key 即可完整跑通**（mock-first 架构）。
 
 可选环境变量（写到 `.env.local`）：
